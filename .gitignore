@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+artifacts/
+.env
+.venv/
+!/examples/request.csv
+!/examples/catalog.csv
+!/docs/sample.json

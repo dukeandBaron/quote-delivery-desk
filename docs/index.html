@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="小批量采购询价复核。按目录逐行核对 SKU、单位与金额，交付可复算的报价和待确认清单。">
+<title>采购报价复核 · Quote Delivery Desk</title>
+<style>
+:root{color-scheme:light;--ink:#142d26;--soft:#53665d;--line:#ccd6cc;--paper:#f6f5ee;--green:#07563e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Source Sans 3","Microsoft YaHei",system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}a:focus-visible{outline:3px solid #bb6910;outline-offset:4px}
+main,header,footer{width:min(1080px,91vw);margin:auto}header,footer{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}header strong{letter-spacing:.03em}header nav{display:flex;gap:18px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(26px,5vw,80px);padding:clamp(40px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}h1{font:700 clamp(40px,5vw,68px)/1.14 "Source Sans 3","Microsoft YaHei",sans-serif;letter-spacing:-.045em}h2{font-size:clamp(24px,3vw,35px)}.intro{color:var(--soft);max-width:34em;margin:21px 0 25px}
+.btn{display:inline-block;padding:10px 21px;font-weight:650;border-radius:5px;background:var(--green);color:white;text-decoration:none}.btn:hover{background:#123e30}.note{font-size:14px;color:var(--soft);margin-top:13px}
+.receipt{margin:0;background:#fffef8;border:1px solid var(--line);border-top:6px solid var(--green);padding:clamp(16px,3vw,32px);box-shadow:5px 6px 0 #e4e7db}.receipt figcaption,.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.receipt figcaption{font-weight:700}.receipt small{font-weight:400;color:var(--soft)}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px 0}td:last-child,th:last-child{text-align:right}th{font-weight:500;color:var(--soft)}.total b{font:600 28px/1.3 "IBM Plex Mono",monospace}.muted{color:#865018}
+.scope{padding:42px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}.grid section{border-top:2px solid var(--line);padding-top:12px}.grid p{margin-top:7px;color:var(--soft)}footer{border-top:1px solid var(--line);border-bottom:0;font-size:14px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{gap:30px}.grid{gap:18px}header{align-items:baseline}header strong{font-size:15px}header nav{gap:12px;font-size:14px}.scope{padding:32px 0}}
+</style>
+<header><strong>Quote Delivery Desk</strong><nav aria-label="页面导航"><a href="#scope">服务范围</a><a href="https://github.com/dukeandBaron/quote-delivery-desk">GitHub</a></nav></header>
+<main>
+<div class="hero"><section><h1>采购报价，<br>逐行复核。</h1><p class="intro">给出一份询价表和一份商品目录。按 SKU、数量和单位逐行核对，交付可复算的金额、目录来源和待确认清单。</p>
+<a class="btn" href="https://github.com/dukeandBaron/quote-delivery-desk/issues/new?template=quote.yml">提交脱敏询价 ↗</a><p class="note">通过 GitHub 公开提交。只写需求概况，原表另行约定交接。</p></section>
+<figure class="receipt"><figcaption>复核样单 <small>虚构数据 · 人民币</small></figcaption>
+<table><thead><tr><th>商品</th><th>数量</th><th>金额 / 状态</th></tr></thead><tbody><tr><td>PEN-01</td><td>4 盒</td><td>74.00</td></tr><tr><td>A4-80</td><td>2 箱</td><td>256.00</td></tr><tr><td>LABEL-B</td><td>3 包</td><td class="muted">目录缺项</td></tr><tr><td>PEN-01</td><td>10 支</td><td class="muted">单位待核</td></tr></tbody></table>
+<div class="total"><span>已匹配小计</span><b>¥330.00</b></div><p class="note"><a href="sample.json">查看逐行依据和输入摘要 →</a></p></figure></div>
+<section class="scope" id="scope"><h2>一单如何交付</h2><div class="grid"><section><h3>拿五行确认范围</h3><p>用脱敏样例说明字段、目录版本和目标。支持人民币 CSV，询价最多 50 行，目录最多 200 行。</p></section><section><h3>逐行匹配与复算</h3><p>同一 SKU 和单位须有唯一目录价。缺项、重价或单位冲突留给买方确认。</p></section><section><h3>按约定验收</h3><p>交付逐行结果、目录记录号和匹配小计。买方可用原表复算。费用、交期和材料交接在接单前协商。</p></section></div></section>
+</main><footer><span>采购资料整理与报价复核</span><a href="https://github.com/dukeandBaron/quote-delivery-desk/tree/main/examples">示例输入 CSV ↗</a></footer>
+</html>

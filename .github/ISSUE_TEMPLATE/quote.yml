@@ -1,0 +1,34 @@
+name: 采购报价复核询价
+description: 用脱敏描述确认范围与交付方式
+title: "[询价] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此表提交后会公开显示。请只写概况或虚构例子，保留真实采购清单、报价、姓名和联系方式，待双方另行约定交接方式。
+  - type: textarea
+    id: scope
+    attributes:
+      label: 需要复核什么
+      placeholder: 例如，询价表约 30 行，目录约 150 行，需要逐行确认单位、单价与金额。
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: 怎样算交付合格
+      placeholder: 例如，所有行都有结果，已确认金额可复算，单位冲突单独列出。请补充期望日期。
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 从哪里了解到这项服务
+      options:
+        - 服务主页
+        - GitHub 仓库
+        - 社区或活动
+        - 熟人推荐
+        - 其他
+    validations:
+      required: true

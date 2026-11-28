@@ -1,0 +1,46 @@
+{
+  "currency": "CNY",
+  "matched_total_cny": "330.00",
+  "matched": 2,
+  "pending": 2,
+  "request_sha256": "5bbf71e9fffb89bffe8a800aa704a083fb79e9346d5e4f7abca1d61977d133d3",
+  "catalog_sha256": "999361eeec2f2530e018027d731312b9be80892a499e33d43cb520523d9c6fdf",
+  "lines": [
+    {
+      "request_record": 1,
+      "sku": "PEN-01",
+      "unit": "盒",
+      "quantity": "4",
+      "status": "已匹配",
+      "catalog_record": 1,
+      "unit_price_cny": "18.50",
+      "amount_cny": "74.00"
+    },
+    {
+      "request_record": 2,
+      "sku": "A4-80",
+      "unit": "箱",
+      "quantity": "2",
+      "status": "已匹配",
+      "catalog_record": 2,
+      "unit_price_cny": "128.00",
+      "amount_cny": "256.00"
+    },
+    {
+      "request_record": 3,
+      "sku": "LABEL-B",
+      "unit": "包",
+      "quantity": "3",
+      "status": "待确认",
+      "reason": "目录无此 SKU"
+    },
+    {
+      "request_record": 4,
+      "sku": "PEN-01",
+      "unit": "支",
+      "quantity": "10",
+      "status": "待确认",
+      "reason": "单位不符，目录单位为 盒"
+    }
+  ]
+}
