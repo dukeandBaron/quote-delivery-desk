@@ -1,6 +1,9 @@
-"""Anonymous, on-demand requests to public channels."""
+"""On-demand reads of public channels, with a GitHub CLI transport fallback."""
 import json
-from urllib.parse import urlencode
+import shutil
+import subprocess
+from urllib.error import HTTPError
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 REPO = "dukeandBaron/quote-delivery-desk"
@@ -11,8 +14,24 @@ KEYWORDS = ("采购", "询价", "报价", "对账", "表格清洗", "数据清�
 def fetch(url):
     request = Request(url, headers={"User-Agent": "quote-delivery-desk/1.0",
                                      "Accept": "application/json"})
-    with urlopen(request, timeout=20) as response:
-        rows = json.load(response)
+    try:
+        with urlopen(request, timeout=20) as response:
+            rows = json.load(response)
+    except HTTPError:
+        raise
+    except OSError:
+        # Some Windows networks reset Python TLS while the GitHub CLI still works.
+        parts = urlsplit(url)
+        cli = shutil.which("gh")
+        if not cli or parts.hostname != "api.github.com" or parts.path != f"/repos/{REPO}/issues":
+            raise
+        endpoint = parts.path.lstrip("/") + "?" + parts.query
+        try:
+            run = subprocess.run([cli, "api", "--hostname", "github.com", "--method", "GET", endpoint],
+                                 timeout=22, check=True, capture_output=True)
+        except subprocess.SubprocessError as exc:
+            raise OSError("GitHub HTTPS 与 gh 备用通路均无法读取询价") from exc
+        rows = json.loads(run.stdout)
     if not isinstance(rows, list):
         raise ValueError("渠道未返回记录列表")
     return rows

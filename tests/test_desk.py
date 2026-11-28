@@ -58,6 +58,17 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(channels.scan("github", None, 1)["leads"][0]["ref"], "gh-5")
             self.assertEqual(len(channels.scan("github", None, 1)["leads"]), 1)
 
+    def test_github_transport_fallback_is_scoped(self):
+        completed = subprocess.CompletedProcess([], 0, b"[]", b"")
+        with (patch.object(channels, "urlopen", side_effect=OSError("TLS")),
+              patch.object(channels.shutil, "which", return_value="gh"),
+              patch.object(channels.subprocess, "run", return_value=completed) as run):
+            self.assertEqual(channels.scan("github", None, 1)["leads"], [])
+            self.assertIn("GET", run.call_args.args[0])
+            with self.assertRaises(OSError):
+                channels.scan("clawhunt", None, 1)
+            self.assertEqual(run.call_count, 1)
+
     def test_paid_requires_acceptance_and_receipt(self):
         path = self.work / "orders.sqlite3"
         for state in orders.STATES[:-1]:
